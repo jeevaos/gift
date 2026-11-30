@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#210d24">
+<title>For Gayatri — A Birthday Surprise</title>
+<style>
+:root{--pink:#ff70b7;--rose:#ffb2d5;--deep:#210d24;--glass:rgba(255,255,255,.09);--gold:#ffe3a5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:#fff;font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 15% 15%,#69244f 0,transparent 38%),radial-gradient(ellipse at 85% 70%,#49204f 0,transparent 40%),linear-gradient(135deg,#160b20,#30112c 55%,#160b20);overflow-x:hidden}
+button,input{font:inherit}
+button{cursor:pointer}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffd8ec;opacity:.65;animation:twinkle 3s infinite ease-in-out alternate}
+@keyframes twinkle{to{opacity:.12;transform:scale(.5)}}
+.float-heart{position:fixed;bottom:-40px;z-index:0;color:#ff8fc6;opacity:.0;pointer-events:none;animation:rise 12s linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.35}90%{opacity:.25}100%{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+main,.gate{position:relative;z-index:1}
+.gate{min-height:100svh;display:grid;place-items:center;padding:24px}
+.gate-card,.glass{background:var(--glass);border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 70px #09040c88;backdrop-filter:blur(16px);border-radius:26px}
+.gate-card{width:min(440px,100%);padding:38px 28px;text-align:center}
+.mini-heart{font-size:48px;display:block;animation:heartbeat 1.5s infinite}
+@keyframes heartbeat{50%{transform:scale(1.16)}}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:11px Arial,sans-serif;color:#ffc2df}
+h1,h2,p{margin-top:0}
+.gate h1{font-size:clamp(30px,7vw,44px);margin:12px 0}
+.gate p{color:#f5cfe2;line-height:1.6}
+input[type=password]{width:100%;padding:15px;border-radius:14px;border:1px solid #ffffff55;background:#ffffff12;color:white;outline:none;text-align:center;letter-spacing:.2em;margin:12px 0}
+input::placeholder{color:#e9bdd3}
+.btn{border:0;border-radius:999px;padding:13px 22px;color:#35112b;background:linear-gradient(135deg,#ffd2e8,#ff79b8);font-weight:bold;box-shadow:0 8px 28px #ff70b755;transition:.25s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.secondary{background:#ffffff16;color:#fff;border:1px solid #ffffff44;box-shadow:none}
+.error{min-height:20px;color:#ffd0dc;font:13px Arial,sans-serif}
+#surprise{display:none}
+header{text-align:center;padding:65px 18px 25px}
+header .eyebrow{margin-bottom:15px}
+header h1{font-size:clamp(42px,9vw,82px);line-height:1.02;margin:0;color:#ffe0ef;text-shadow:0 0 25px #ff75b9a8,0 8px 30px #0008}
+header h1 span{display:block;font-style:italic;color:#ff8fc5}
+.subtitle{color:#f8cfe3;font-size:18px;margin:18px auto 0;max-width:600px;line-height:1.6}
+.wrap{width:min(1050px,calc(100% - 32px));margin:0 auto}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:610px;margin:25px auto 0}
+.countbox{padding:14px 8px;border-radius:17px;background:#ffffff10;border:1px solid #ffffff20}
+.countbox strong{display:block;font: bold clamp(23px,5vw,34px) Arial,sans-serif;color:#fff}
+.countbox small{font:10px Arial,sans-serif;letter-spacing:.16em;color:#f6b9d8}
+.live-time{font:12px Arial,sans-serif;color:#f7c5dd;letter-spacing:.1em;margin-top:17px}
+section{margin:32px auto;padding:clamp(22px,4vw,38px)}
+.section-title{text-align:center;font-size:clamp(26px,5vw,38px);color:#ffe0ef;margin-bottom:10px}
+.section-note{text-align:center;color:#f4c8dd;line-height:1.6;margin:0 auto 25px;max-width:650px}
+.cake-area{display:grid;place-items:center;min-height:330px;perspective:900px;overflow:hidden}
+.cake{position:relative;width:220px;height:190px;transform-style:preserve-3d;animation:cakeFloat 4s ease-in-out infinite}
+@keyframes cakeFloat{50%{transform:translateY(-9px) rotateY(5deg)}}
+.plate{position:absolute;bottom:5px;left:0;width:220px;height:24px;border-radius:50%;background:linear-gradient(#fff0f7,#c96a9f);box-shadow:0 15px 24px #08030b88}
+.tier{position:absolute;left:20px;width:180px;border-radius:15px 15px 22px 22px;background:linear-gradient(90deg,#c93e83,#ffafd3 45%,#d84a91);box-shadow:inset -12px -5px 18px #9b245e66,inset 8px 4px 12px #ffe5f2}
+.tier.bottom{height:78px;bottom:25px}
+.tier.top{height:58px;bottom:92px;left:43px;width:134px;background:linear-gradient(90deg,#e66ca8,#ffe0ee 50%,#e76da9)}
+.icing{position:absolute;left:43px;bottom:132px;width:134px;height:17px;border-radius:50%;background:#fff0f7;box-shadow:0 4px 8px #8f2b5c55}
+.drip{position:absolute;top:8px;width:13px;height:18px;border-radius:0 0 10px 10px;background:#fff0f7}
+.drip.d1{left:22px}.drip.d2{left:55px;height:24px}.drip.d3{right:25px;height:21px}
+.candle{position:absolute;bottom:147px;width:10px;height:43px;border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 5px,#ff8fbd 5px 10px);z-index:3}
+.candle.c1{left:78px}.candle.c2{left:105px;height:51px;bottom:151px}.candle.c3{left:132px}
+.flame{position:absolute;top:-17px;left:1px;width:9px;height:16px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#fff8c9 0 20%,#ffbd48 45%,#ff6c37 75%);box-shadow:0 0 16px 6px #ffb34f99;animation:flicker .7s infinite alternate}
+@keyframes flicker{to{transform:rotate(7deg) scale(.88);opacity:.8}}
+.cake.blown .flame{display:none}
+.smoke{position:absolute;top:-22px;left:0;color:#ffffffaa;font:18px Arial;display:none}
+.cake.blown .smoke{display:block;animation:smoke 2s forwards}
+@keyframes smoke{to{transform:translateY(-35px);opacity:0}}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.upload-card{min-height:190px;border:1px dashed #ffc0df77;border-radius:18px;background:#ffffff09;display:grid;place-items:center;text-align:center;padding:14px;overflow:hidden;position:relative}
+.upload-card img,.upload-card video{width:100%;height:100%;max-height:260px;object-fit:cover;border-radius:12px}
+.upload-card label{display:block;color:#ffd5e8;cursor:pointer;font:13px Arial,sans-serif;line-height:1.6}
+.upload-card input{display:none}
+.upload-icon{font-size:32px;display:block;margin-bottom:8px}
+.media-tools{text-align:center;margin-top:15px;color:#eec3d8;font:12px Arial,sans-serif}
+.message{text-align:center;max-width:760px;margin:auto;color:#ffe3f0;font-size:clamp(18px,3vw,23px);line-height:1.85}
+.message .signature{display:block;margin-top:20px;color:#ff9ac9;font-style:italic;font-size:27px}
+.love-code{font:13px/1.9 "Courier New",monospace;color:#ffc5df;background:#120817aa;border:1px solid #ff9dca44;border-radius:16px;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:700px;margin:22px auto 0;text-align:left}
+.code-glow{color:#fff;text-shadow:0 0 12px #ff64ad}
+footer{text-align:center;padding:35px 15px 55px;color:#eabbd3;font:12px Arial,sans-serif;letter-spacing:.08em}
+.heart-rain{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+
+.heart-rain span{position:absolute;top:-30px;animation:fall 4s linear forwards;font-size:22px}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+@media(max-width:650px){.gallery{grid-template-columns:1fr 1fr}.upload-card{min-height:150px}.countdown{gap:6px}.countbox{padding:12px 4px}.countbox small{letter-spacing:.06em;font-size:9px}header{padding-top:45px}.cake-area{min-height:300px}}
+@media(max-width:390px){.gallery{grid-template-columns:1fr}.gate-card{padding:30px 20px}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div id="gate" class="gate">
+  <div class="gate-card">
+    <span class="mini-heart">💗</span>
+    <div class="eyebrow">A little surprise is waiting</div>
+    <h1>For Gayatri</h1>
+    <p>Some moments are too special to open without a little secret. Enter the password to begin.</p>
+    <form id="unlockForm">
+      <input id="password" type="password" placeholder="ENTER PASSWORD" autocomplete="off" aria-label="Password">
+      <button class="btn" type="submit">Open Your Surprise ♡</button>
+      <div class="error" id="error" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+
+<main id="surprise">
+  <header>
+    <div class="eyebrow">A day made brighter by you</div>
+    <h1>Happy Birthday <span>My Paithiyakari</span></h1>
+    <p class="subtitle">Today is all about your smile, your dreams, and the beautiful person you are. May this new chapter bring you endless happiness. 💕</p>
+    <div class="countdown" aria-label="Birthday countdown">
+      <div class="countbox"><strong id="days">00</strong><small>DAYS</small></div>
+      <div class="countbox"><strong id="hours">00</strong><small>HOURS</small></div>
+      <div class="countbox"><strong id="minutes">00</strong><small>MINUTES</small></div>
+      <div class="countbox"><strong id="seconds">00</strong><small>SECONDS</small></div>
+    </div>
+    <div class="live-time" id="liveTime">Loading local date and time…</div>
+  </header>
+
+  <div class="wrap">
+    <section class="glass">
+      <h2 class="section-title">Make a birthday wish ✨</h2>
+      <p class="section-note">A little cake, a little sparkle, and a wish as lovely as you.</p>
+      <div class="cake-area">
+        <div class="cake" id="cake" role="img" aria-label="Pink birthday cake with three candles">
+          <div class="plate"></div>
+          <div class="tier bottom"></div><div class="tier top"></div>
+          <div class="icing"><i class="drip d1"></i><i class="drip d2"></i><i class="drip d3"></i></div>
+          <div class="candle c1"><i class="flame"></i><i class="smoke">〰</i></div>
+          <div class="candle c2"><i class="flame"></i><i class="smoke">〰</i></div>
+          <div class="candle c3"><i class="flame"></i><i class="smoke">〰</i></div>
+        </div>
+      </div>
+      <div style="text-align:center">
+        <button class="btn" id="blowBtn" type="button">Blow out the candles 🕯️</button>
+        <button class="btn secondary" id="relightBtn" type="button" style="display:none">Light them again</button>
+        <p id="wishText" class="section-note" style="margin:18px auto 0">Close your eyes, make a wish, and tap the button.</p>
+      </div>
+    </section>
+
+    <section class="glass">
+      <h2 class="section-title">Our little memory gallery 📸</h2>
+      <p class="section-note">Add your favourite photos and a video. Choose a file in each frame to replace the placeholder. Your selected media appears here in this browser.</p>
+      <div class="gallery">
+                                                                                                                                                     
+        <div class="upload-card" id="photoCard1"><label><span class="upload-icon">🌷</span><strong>1</strong><br>Tap to choose a picture<img src="c:\Users\sanja\Downloads\WhatsApp Image 2026-11-30 at 10.19.34 AM.jpeg" alt="Gayatri"></label></div>
+        <div class="upload-card" id="photoCard2"><label><span class="upload-icon">💞</span><strong> 2</strong><br>Tap to choose a picture<img src="c:\Users\sanja\Downloads\WhatsApp Image 2026-11-30 at 10.19.30 AM.jpeg" alt="Gayatri"></label></div>
+        <div class="upload-card" id="photoCard3"><label><span class="upload-icon">✨</span><strong> 3</strong><br>Tap to choose a picture<img src="c:\Users\sanja\Downloads\WhatsApp Image 2026-11-30 at 10.30.16 AM.jpeg"></label></div>
+      </div>
+      <div class="upload-card" id="videoCard" style="margin-top:14px;min-height:220px">
+        <label><span class="upload-icon">🎬</span><strong>Add a special video</strong><br>Tap to choose a video<input type="file" accept="video/*" data-preview="videoCard"></label>
+      </div>
+      <p class="media-tools">Tip: You can change any photo or video by selecting another file.</p>
+    </section>
+
+    <section class="glass">
+      <h2 class="section-title">A little message for you 💌</h2>
+      <p class="message">
+        Dear Gayatri,<br>
+        I hope your birthday is filled with the kind of happiness that stays in your heart long after the day is over. Keep smiling, keep dreaming, and keep being wonderfully you. You deserve kindness, laughter, beautiful surprises, and every good thing life has to offer.
+        <br><br>
+        May every candle you blow out make room for a new dream to come true. Happy Birthday! 💗
+        <span class="signature">With lots of love ♡</span>
+      </p>
+    </section>
+
+    
+  </div>
+  <footer>MADE WITH ♡ FOR GAYATRI · 01 DECEMBER 2026</footer>
+</main>
+<div class="heart-rain" id="heartRain"></div>
+
+<script>
+(() => {
+  // Change this date/time if you want a different birthday moment.
+  // The selected time is 12:00 noon, in the visitor's local time zone.
+  const birthday = new Date(2026, 11, 1, 12, 0, 0);
+  const gate = document.getElementById('gate');
+  const surprise = document.getElementById('surprise');
+
+  // Password is a front-end surprise gate, not secure authentication.
+  document.getElementById('unlockForm').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const entered = document.getElementById('password').value;
+    if (entered.trim().toUpperCase() === '01122004') {
+      gate.style.display = 'none';
+      surprise.style.display = 'block';
+      document.body.style.overflowX = 'hidden';
+      updateClock();
+      setInterval(updateClock, 1000);
+      window.scrollTo({top:0, behavior:'smooth'});
+      makeHearts(24);
+    } else {
+      document.getElementById('error').textContent = 'That is not the secret word. Try again 💗';
+    }
+  });
+
+  function updateClock() {
+    const now = new Date();
+    const diff = birthday - now;
+    const live = document.getElementById('liveTime');
+    live.textContent = 'YOUR LOCAL TIME · ' + now.toLocaleDateString(undefined,{weekday:'long',day:'2-digit',month:'long',year:'numeric'}) + ' · ' + now.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    if (diff > 0) {
+      document.getElementById('days').textContent = String(Math.floor(diff/86400000)).padStart(2,'0');
+      document.getElementById('hours').textContent = String(Math.floor(diff/3600000)%24).padStart(2,'0');
+      document.getElementById('minutes').textContent = String(Math.floor(diff/60000)%60).padStart(2,'0');
+      document.getElementById('seconds').textContent = String(Math.floor(diff/1000)%60).padStart(2,'0');
+    } else {
+      ['days','hours','minutes','seconds'].forEach(id => document.getElementById(id).textContent = '00');
+      document.querySelector('.countdown').setAttribute('aria-label','It is birthday time');
+      document.getElementById('wishText').textContent = 'It is time to celebrate you, Gayatri! Happy Birthday! 🎂';
+    }
+  }
+
+  document.getElementById('blowBtn').addEventListener('click', () => {
+    document.getElementById('cake').classList.add('blown');
+    document.getElementById('blowBtn').style.display = 'none';
+    document.getElementById('relightBtn').style.display = 'inline-block';
+    document.getElementById('wishText').textContent = 'Wish sent to the universe! May it come true. 💗';
+    makeHearts(45);
+  });
+  document.getElementById('relightBtn').addEventListener('click', () => {
+    document.getElementById('cake').classList.remove('blown');
+    document.getElementById('relightBtn').style.display = 'none';
+    document.getElementById('blowBtn').style.display = 'inline-block';
+    document.getElementById('wishText').textContent = 'Make another wish, Gayatri! ✨';
+  });
+
+  document.querySelectorAll('input[type=file]').forEach(input => {
+    input.addEventListener('change', () => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const card = document.getElementById(input.dataset.preview);
+      const url = URL.createObjectURL(file);
+      const media = file.type.startsWith('video/') ? document.createElement('video') : document.createElement('img');
+      media.src = url;
+      if (media.tagName === 'VIDEO') { media.controls = true; media.playsInline = true; }
+      const label = card.querySelector('label');
+      if (label) label.remove();
+      const old = card.querySelector('img,video');
+      if (old) { if (old.src.startsWith('blob:')) URL.revokeObjectURL(old.src); old.remove(); }
+      card.appendChild(media);
+      media.title = 'Selected: ' + file.name;
+    });
+  });
+
+  function makeHearts(amount) {
+    const layer = document.getElementById('heartRain');
+    const symbols = ['💗','💕','♡','💖','✨'];
+    for (let i=0;i<amount;i++) {
+      const heart = document.createElement('span');
+      heart.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+      heart.style.left = Math.random()*100 + '%';
+      heart.style.animationDelay = (Math.random()*1.5) + 's';
+      heart.style.fontSize = (16+Math.random()*18) + 'px';
+      layer.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+  }
+
+  // Soft background stars and floating hearts.
+  const stars = document.getElementById('stars');
+  for (let i=0;i<65;i++) {
+    const star = document.createElement('i');
+    star.className = 'star';
+    star.style.left = Math.random()*100+'%';
+    star.style.top = Math.random()*100+'%';
+    star.style.animationDelay = Math.random()*4+'s';
+    stars.appendChild(star);
+  }
+  for (let i=0;i<9;i++) {
+    const heart = document.createElement('div');
+    heart.className = 'float-heart';
+    heart.textContent = '♡';
+    heart.style.left = Math.random()*100+'%';
+    heart.style.animationDelay = Math.random()*12+'s';
+    heart.style.fontSize = (18+Math.random()*22)+'px';
+    document.body.appendChild(heart);
+  }
+})();
+</script>
+</body>
+</html>
